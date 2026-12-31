@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 to 2027 🚀</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #080d1b;
+}
+
+.scene {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        #080b19,
+        #172b42,
+        #40566b
+    );
+}
+
+/* Одод */
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#ffd978 1px, transparent 1px);
+    background-size: 65px 65px, 95px 95px;
+    background-position: 0 0, 30px 40px;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* Он */
+.year {
+    position: absolute;
+    top: 35%;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(90px, 22vw, 180px);
+    font-weight: 900;
+    color: #ffd45c;
+    text-shadow: 0 0 25px orange,
+                 0 0 60px #ff9d00;
+    transition: .8s;
+    z-index: 3;
+}
+
+.year.hide {
+    opacity: 0;
+    transform: scale(2);
+}
+
+.year.new {
+    color: #fff0a0;
+    animation: newYear 1.5s ease;
+}
+
+@keyframes newYear {
+    0% {
+        opacity: 0;
+        transform: scale(.2);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Тайлбар */
+.subtitle {
+    position: absolute;
+    top: 27%;
+    width: 100%;
+    text-align: center;
+    color: white;
+    letter-spacing: 5px;
+    font-size: 16px;
+    z-index: 3;
+}
+
+/* Пуужин */
+.rocket {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    font-size: 45px;
+    transform: translateX(-50%);
+    opacity: 0;
+    z-index: 5;
+}
+
+.rocket.fly {
+    opacity: 1;
+    animation: fly 2s ease-in forwards;
+}
+
+@keyframes fly {
+    0% {
+        bottom: 0;
+    }
+    100% {
+        bottom: 85%;
+    }
+}
+
+/* Товч */
+.launch {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 17px 40px;
+    background: linear-gradient(45deg, #ff9d00, #ffe17b);
+    border: none;
+    border-radius: 40px;
+    color: #17100a;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 6;
+    box-shadow: 0 0 25px orange;
+}
+
+.launch:disabled {
+    opacity: .5;
+}
+
+/* Хот */
+.city {
+    position: absolute;
+    bottom: 0;
+    height: 100px;
+    width: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        #101827 0px,
+        #101827 40px,
+        #26364b 41px,
+        #26364b 65px,
+        transparent 66px,
+        transparent 80px
+    );
+    z-index: 1;
+}
+
+#fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="stars"></div>
+
+    <div class="subtitle" id="subtitle">
+        GOODBYE 2026
+    </div>
+
+    <div class="year" id="year">
+        2026
+    </div>
+
+    <div class="rocket" id="rocket">🚀</div>
+
+    <canvas id="fireworks"></canvas>
+
+    <button class="launch" id="launch">
+        🚀 LAUNCH
+    </button>
+
+    <div class="city"></div>
+
+</div>
+
+<script>
+
+const year = document.getElementById("year");
+const rocket = document.getElementById("rocket");
+const launch = document.getElementById("launch");
+const subtitle = document.getElementById("subtitle");
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let running = false;
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+// Салют үүсгэх
+function explode(x, y) {
+
+    const colors = [
+        "#ffd700",
+        "#ff5533",
+        "#ffffff",
+        "#55ccff",
+        "#ff55cc"
+    ];
+
+    for (let i = 0; i < 130; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+
+        particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 100,
+            color: colors[
+                Math.floor(Math.random() * colors.length)
+            ]
+        });
+    }
+}
+
+// Анимейшн
+function animate() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, i) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += 0.025;
+        p.life--;
+
+        ctx.globalAlpha = p.life / 100;
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(i, 1);
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+// Пуужин хөөргөх
+function startLaunch() {
+
+    if (running) return;
+
+    running = true;
+    launch.disabled = true;
+
+    launch.style.opacity = "0";
+    subtitle.innerText = "GET READY FOR 2027";
+
+    rocket.classList.add("fly");
+
+    // Пуужин дэлбэрэх
+    setTimeout(() => {
+
+        const x = canvas.width / 2;
+        const y = canvas.height * 0.15;
+
+        explode(x, y);
+        explode(x - 70, y + 30);
+        explode(x + 70, y + 30);
+
+    }, 1900);
+
+    // 2026 алга болох
+    setTimeout(() => {
+        year.classList.add("hide");
+    }, 2200);
+
+    // 2027 гарч ирэх
+    setTimeout(() => {
+
+        year.innerText = "2027";
+
+        year.classList.remove("hide");
+        year.classList.add("new");
+
+        subtitle.innerText = "HAPPY NEW YEAR!";
+
+        // Нэмэлт салют
+        explode(
+            canvas.width * 0.25,
+            canvas.height * 0.3
+        );
+
+        explode(
+            canvas.width * 0.75,
+            canvas.height * 0.3
+        );
+
+    }, 3100);
+
+    // Үргэлжилсэн салют
+    setTimeout(() => {
+
+        setInterval(() => {
+
+            explode(
+                Math.random() * canvas.width,
+                Math.random() * canvas.height * 0.5
+            );
+
+        }, 900);
+
+    }, 3500);
+
+}
+
+launch.addEventListener("click", startLaunch);
+
+</script>
+
+</body>
+</html>
