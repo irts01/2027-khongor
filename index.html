@@ -78,25 +78,6 @@ body {
     transform: scale(2);
 }
 
-.year.new {
-    animation: appear 1.5s ease;
-    color: #fff0a0;
-}
-
-@keyframes appear {
-    0% {
-        opacity: 0;
-        transform: scale(.2);
-    }
-    70% {
-        opacity: 1;
-        transform: scale(1.2);
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-
 .description {
     position: absolute;
     top: 48%;
@@ -886,6 +867,44 @@ function emitTrail() {
     }
 }
 
+// ===== Гялалзсан үсэг (Happy New Year 2027) =====
+let glitters = [];
+
+function glitter(text, cx, cy, size, color) {
+
+    const off = document.createElement("canvas");
+    off.width = canvas.width;
+    off.height = canvas.height;
+
+    const c = off.getContext("2d");
+
+    c.fillStyle = "#fff";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.font = `italic 900 ${size}px Georgia, serif`;
+    c.fillText(text, cx, cy);
+
+    const w = off.width;
+    const d = c.getImageData(0, 0, w, off.height).data;
+    const gap = 4; // удаан ажиллавал 6 болгоорой
+
+    for (let y = 0; y < off.height; y += gap) {
+        for (let x = 0; x < w; x += gap) {
+            if (d[(y * w + x) * 4 + 3] > 128) {
+                glitters.push({
+                    x: cx + (Math.random() - .5) * 120,
+                    y: canvas.height * 0.15,
+                    tx: x,
+                    ty: y,
+                    ph: Math.random() * 6.28,
+                    speed: 0.03 + Math.random() * 0.05,
+                    color: color
+                });
+            }
+        }
+    }
+}
+
 // Салютын хөдөлгөөн
 function animate() {
 
@@ -913,6 +932,17 @@ function animate() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
         ctx.fill();
+    });
+
+    // Гялалзсан үсгийн тоосонцор
+    const now = performance.now();
+
+    glitters.forEach(p => {
+        p.x += (p.tx - p.x) * p.speed;
+        p.y += (p.ty - p.y) * p.speed;
+        ctx.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(now * 0.006 + p.ph));
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, 2, 2);
     });
 
     ctx.globalAlpha = 1;
@@ -960,29 +990,23 @@ function startLaunch() {
         year.classList.add("hide");
     }, 2200);
 
-    // 2027 гарч ирэх
+    // Happy New Year 2027 гарч ирэх
     setTimeout(() => {
 
-        year.innerText = "2027";
-
         startMusic();
-
-        year.classList.remove("hide");
-        year.classList.add("new");
 
         subtitle.innerText = "ШИНЭ ОНЫ МЭНД ХҮРГЭЕ!";
 
         description.innerText = "ШИНЭ ЖИЛ • ШИНЭ МӨРӨӨДӨЛ";
 
-        explode(
-            canvas.width * 0.2,
-            canvas.height * 0.3
-        );
+        const w = canvas.width;
+        const h = canvas.height;
 
-        explode(
-            canvas.width * 0.8,
-            canvas.height * 0.3
-        );
+        glitter("Happy New Year", w / 2, h * 0.2, Math.min(w * 0.13, 80), "#fff6ef");
+        glitter("2027", w / 2, h * 0.36, Math.min(w * 0.3, 190), "#ffcf68");
+
+        explode(w * 0.2, h * 0.3);
+        explode(w * 0.8, h * 0.3);
 
     }, 3100);
 
