@@ -1,1 +1,1021 @@
-1
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 оны мэнд ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b19;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #080b19,
+        #182c43,
+        #526779
+    );
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#ffe6a0 1px, transparent 1px);
+    background-size: 55px 55px, 90px 90px;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+.subtitle {
+    position: absolute;
+    top: 13%;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 15px;
+    letter-spacing: 3px;
+    z-index: 3;
+}
+
+.year {
+    position: absolute;
+    top: 25%;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(95px, 23vw, 170px);
+    font-weight: 900;
+    color: #ffd45c;
+    text-shadow:
+        0 0 20px orange,
+        0 0 55px #ff9d00;
+    z-index: 3;
+    transition: opacity 1s, transform 1s;
+}
+
+.year.hide {
+    opacity: 0;
+    transform: scale(2);
+}
+
+.year.new {
+    animation: appear 1.5s ease;
+    color: #fff0a0;
+}
+
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: scale(.2);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.description {
+    position: absolute;
+    top: 48%;
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 2px;
+    z-index: 3;
+}
+
+/* ===== Шинэ пуужин ===== */
+.rocket {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    width: 46px;
+    opacity: 0;
+    z-index: 5;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 10px rgba(255, 190, 90, .55));
+}
+
+.rocket svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.rocket.fly {
+    opacity: 1;
+    animation: fly 2s cubic-bezier(.5, 0, 1, .6) forwards;
+}
+
+.rocket.gone {
+    opacity: 0;
+    transition: opacity .25s;
+}
+
+@keyframes fly {
+    from { bottom: 60px; }
+    to { bottom: 85%; }
+}
+
+.flame {
+    transform-origin: 20px 76px;
+    animation: flicker .12s infinite alternate;
+}
+
+.flame-core {
+    transform-origin: 20px 76px;
+    animation: flicker .09s infinite alternate-reverse;
+}
+
+@keyframes flicker {
+    from { transform: scaleY(.8) scaleX(.95); }
+    to { transform: scaleY(1.2) scaleX(1.05); }
+}
+
+.launch {
+    position: absolute;
+    bottom: 14%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 17px 30px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #ff9d00, #ffe17b);
+    color: #201000;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 0 25px orange;
+    cursor: pointer;
+    z-index: 6;
+    white-space: nowrap;
+}
+
+.launch:disabled {
+    opacity: 0;
+}
+
+.greeting {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88%;
+    max-width: 480px;
+    text-align: center;
+    color: white;
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0;
+    transition: opacity 2s;
+    z-index: 3;
+    text-shadow: 0 1px 5px #000;
+}
+
+.greeting.show {
+    opacity: 1;
+}
+
+.greeting h2 {
+    color: #ffdc82;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.greeting p {
+    margin-bottom: 10px;
+}
+
+.heart {
+    color: #ff6688;
+    font-size: 25px;
+    animation: heartbeat 1s infinite alternate;
+}
+
+@keyframes heartbeat {
+    to { transform: scale(1.3); }
+}
+
+.city {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 85px;
+    background: repeating-linear-gradient(
+        90deg,
+        #101827 0px,
+        #101827 35px,
+        #26364b 36px,
+        #26364b 55px,
+        transparent 56px,
+        transparent 75px
+    );
+    z-index: 1;
+}
+
+.mute {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+    background: rgba(8, 11, 25, .55);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 7;
+}
+
+#fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="stars"></div>
+
+    <div class="subtitle" id="subtitle">
+        БАЯРТАЙ, 2026 ОН
+    </div>
+
+    <div class="year" id="year">
+        2026
+    </div>
+
+    <div class="description" id="description">
+        ШИНЭ ЭХЛЭЛИЙГ ХАМТДАА УГТАЯ
+    </div>
+
+    <div class="rocket" id="rocket">
+        <svg viewBox="0 0 40 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <linearGradient id="body" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stop-color="#9aa6b8"/>
+                    <stop offset=".35" stop-color="#ffffff"/>
+                    <stop offset=".7" stop-color="#dfe5ee"/>
+                    <stop offset="1" stop-color="#8793a6"/>
+                </linearGradient>
+                <linearGradient id="gold" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stop-color="#b9801f"/>
+                    <stop offset=".45" stop-color="#ffe08a"/>
+                    <stop offset="1" stop-color="#c58a25"/>
+                </linearGradient>
+                <linearGradient id="fin" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#ffd978"/>
+                    <stop offset="1" stop-color="#a96f17"/>
+                </linearGradient>
+                <radialGradient id="glass" cx=".35" cy=".3" r=".8">
+                    <stop offset="0" stop-color="#9fe0ff"/>
+                    <stop offset=".6" stop-color="#1c4a78"/>
+                    <stop offset="1" stop-color="#0b1e3a"/>
+                </radialGradient>
+                <linearGradient id="fl" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#fff6c8"/>
+                    <stop offset=".35" stop-color="#ffb43c"/>
+                    <stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+
+            <!-- дөл -->
+            <path class="flame" d="M13 76 Q20 112 27 76 Z" fill="url(#fl)"/>
+            <path class="flame-core" d="M16.5 76 Q20 98 23.5 76 Z" fill="#fffbe6" opacity=".9"/>
+
+            <!-- сэрвээ -->
+            <path d="M12 52 Q3 62 1 84 L12 74 Z" fill="url(#fin)"/>
+            <path d="M28 52 Q37 62 39 84 L28 74 Z" fill="url(#fin)"/>
+
+            <!-- их бие -->
+            <path d="M20 2 C29 16 32 38 30 72 L10 72 C8 38 11 16 20 2 Z" fill="url(#body)"/>
+            <!-- хошуу -->
+            <path d="M20 2 C24 8 26.5 14 28 22 L12 22 C13.5 14 16 8 20 2 Z" fill="url(#gold)"/>
+            <!-- алтан зурвас -->
+            <rect x="10.4" y="62" width="19.2" height="3.2" fill="url(#gold)"/>
+
+            <!-- цонх -->
+            <circle cx="20" cy="40" r="6.2" fill="url(#gold)"/>
+            <circle cx="20" cy="40" r="4.6" fill="url(#glass)"/>
+            <ellipse cx="18.2" cy="38.2" rx="1.4" ry="1" fill="#fff" opacity=".7"/>
+
+            <!-- хошуу гаргагч -->
+            <path d="M13 72 L27 72 L25 78 L15 78 Z" fill="#3a4252"/>
+        </svg>
+    </div>
+
+    <canvas id="fireworks"></canvas>
+
+    <button class="mute" id="mute" aria-label="Дуу асаах/унтраах">🔊</button>
+
+    <button class="launch" id="launch">
+        🚀 2027 ОНЫГ УГТАХ
+    </button>
+
+    <div class="greeting" id="greeting">
+
+        <h2>ШИНЭ ОНЫ МЭНД ХҮРГЭЕ! ❤️</h2>
+
+        <p>
+        2026 ондоо чи өөрийгөө илүү сайн таньж,
+        юу хүсэж мөрөөддөгөө олж мэдсэн гэж найдаж байна.
+        </p>
+
+        <p>
+        Өнгөрсөн бүх алдаа, гуниг, баяр баясгалан
+        чинь чамайг өнөөдрийн хүн болгосон.
+        </p>
+
+        <p>
+        Харин 2027 он чиний хувьд шинэ эхлэл,
+        аз жаргал, амжилт бүтээл,
+        мартагдашгүй дурсамжаар дүүрэн жил байг.
+        </p>
+
+        <p>
+        Инээмсэглэл чинь бүү тасраасай.
+        Мөрөөдөлдөө хүрэх итгэл чинь бүү бөхөөсэй.
+        </p>
+
+        <p>
+        Шинэ ондоо хамгийн сайхан бүхнийг хүсье!
+        </p>
+
+        <div class="heart">♥</div>
+
+    </div>
+
+    <div class="city"></div>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+const year = document.getElementById("year");
+const rocket = document.getElementById("rocket");
+const launch = document.getElementById("launch");
+const subtitle = document.getElementById("subtitle");
+const description = document.getElementById("description");
+const greeting = document.getElementById("greeting");
+
+let particles = [];
+let running = false;
+let celebration = false;
+let flying = false;
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+// ===== ДУУ =====
+let audioCtx = null;
+let master = null;
+let musicGain = null;
+let muted = false;
+let lastBoom = 0;
+
+function initAudio() {
+
+    if (audioCtx) {
+        audioCtx.resume();
+        return;
+    }
+
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+
+    audioCtx = new AC();
+
+    master = audioCtx.createGain();
+    master.gain.value = muted ? 0 : 0.9;
+    master.connect(audioCtx.destination);
+
+    // Хөгжмийн суваг + зөөлөн цуурай
+    musicGain = audioCtx.createGain();
+    musicGain.gain.value = 0;
+    musicGain.connect(master);
+
+    const delay = audioCtx.createDelay();
+    delay.delayTime.value = 0.25;
+
+    const feedback = audioCtx.createGain();
+    feedback.gain.value = 0.3;
+
+    const wet = audioCtx.createGain();
+    wet.gain.value = 0.35;
+
+    musicGain.connect(delay);
+    delay.connect(feedback);
+    feedback.connect(delay);
+    delay.connect(wet);
+    wet.connect(master);
+
+    audioCtx.resume();
+}
+
+function noiseBuffer(sec) {
+    const len = Math.floor(audioCtx.sampleRate * sec);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    return buf;
+}
+
+// Пуужин хөөрөх сийгэнэх дуу
+function playWhoosh() {
+
+    if (!audioCtx) return;
+
+    const t = audioCtx.currentTime;
+
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer(2.3);
+
+    const bp = audioCtx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.Q.value = 0.8;
+    bp.frequency.setValueAtTime(250, t);
+    bp.frequency.exponentialRampToValueAtTime(3500, t + 1.9);
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(0.35, t + 1.7);
+    g.gain.linearRampToValueAtTime(0.001, t + 2.1);
+
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(master);
+    src.start(t);
+    src.stop(t + 2.3);
+}
+
+// Дэлбэрэлт: бумба + цохилт + шаржигнах
+function playBoom(vol = 1) {
+
+    if (!audioCtx) return;
+
+    const now = performance.now();
+    if (now - lastBoom < 90) return;
+    lastBoom = now;
+
+    const t = audioCtx.currentTime;
+
+    // Намхан бумба
+    const osc = audioCtx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(150, t);
+    osc.frequency.exponentialRampToValueAtTime(35, t + 0.6);
+
+    const og = audioCtx.createGain();
+    og.gain.setValueAtTime(0.9 * vol, t);
+    og.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+
+    osc.connect(og);
+    og.connect(master);
+    osc.start(t);
+    osc.stop(t + 1);
+
+    // Цохилтын чимээ
+    const n = audioCtx.createBufferSource();
+    n.buffer = noiseBuffer(0.6);
+
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(1800, t);
+    lp.frequency.exponentialRampToValueAtTime(200, t + 0.5);
+
+    const ng = audioCtx.createGain();
+    ng.gain.setValueAtTime(0.6 * vol, t);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+
+    n.connect(lp);
+    lp.connect(ng);
+    ng.connect(master);
+    n.start(t);
+
+    // Шаржигнах жижиг чимээ
+    for (let i = 0; i < 14; i++) {
+
+        const st = t + 0.15 + Math.random() * 1.1;
+
+        const c = audioCtx.createBufferSource();
+        c.buffer = noiseBuffer(0.04);
+
+        const hp = audioCtx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.value = 3000;
+
+        const cg = audioCtx.createGain();
+        cg.gain.setValueAtTime((0.05 + Math.random() * 0.12) * vol, st);
+        cg.gain.exponentialRampToValueAtTime(0.001, st + 0.04);
+
+        c.connect(hp);
+        hp.connect(cg);
+        cg.connect(master);
+        c.start(st);
+    }
+}
+
+// Шинэ жилийн дуу: "Auld Lang Syne" (олон улсын уламжлалт аялгуу)
+const A_PART = [
+    [65,1.5],[65,.5],[65,1],[69,1],
+    [67,1.5],[65,.5],[67,1],[69,1],
+    [65,1.5],[65,.5],[69,1],[72,1],
+    [74,3],[74,1]
+];
+
+function bPart(last) {
+    return [
+        [72,1.5],[69,.5],[69,1],[65,1],
+        [67,1.5],[65,.5],[67,1],[69,1],
+        [65,1.5],[62,.5],[62,1],[60,1],
+        ...last
+    ];
+}
+
+const SONG = [
+    [60,1],
+    ...A_PART, ...bPart([[65,3],[60,1]]),
+    ...A_PART, ...bPart([[65,4]])
+];
+
+function midiToFreq(m) {
+    return 440 * Math.pow(2, (m - 69) / 12);
+}
+
+function playNote(freq, start, dur) {
+
+    const o1 = audioCtx.createOscillator();
+    const o2 = audioCtx.createOscillator();
+    o1.type = "triangle";
+    o2.type = "sine";
+    o1.frequency.value = freq;
+    o2.frequency.value = freq * 2;
+
+    const g2 = audioCtx.createGain();
+    g2.gain.value = 0.25;
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.001, start);
+    g.gain.linearRampToValueAtTime(0.5, start + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, start + dur * 0.95);
+
+    o1.connect(g);
+    o2.connect(g2);
+    g2.connect(g);
+    g.connect(musicGain);
+
+    o1.start(start);
+    o2.start(start);
+    o1.stop(start + dur);
+    o2.stop(start + dur);
+}
+
+// ===== Баярын хөгжим (өөрийн зохиол, хурдтай) =====
+let drumGain = null;
+let sharedNoise = null;
+let musicTimer = null;
+
+function tone(freq, start, dur, type, vol, dest) {
+
+    const o = audioCtx.createOscillator();
+    o.type = type;
+    o.frequency.value = freq;
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.001, start);
+    g.gain.linearRampToValueAtTime(vol, start + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+
+    o.connect(g);
+    g.connect(dest);
+    o.start(start);
+    o.stop(start + dur + 0.05);
+}
+
+function lead(freq, start, dur) {
+    tone(freq, start, dur, "triangle", 0.45, musicGain);
+    tone(freq * 2, start, dur, "sine", 0.12, musicGain);
+}
+
+function kick(t) {
+
+    const o = audioCtx.createOscillator();
+    o.type = "sine";
+    o.frequency.setValueAtTime(140, t);
+    o.frequency.exponentialRampToValueAtTime(45, t + 0.15);
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.9, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+
+    o.connect(g);
+    g.connect(drumGain);
+    o.start(t);
+    o.stop(t + 0.3);
+}
+
+function hat(t) {
+
+    const s = audioCtx.createBufferSource();
+    s.buffer = sharedNoise;
+
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 7000;
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.25, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+
+    s.connect(hp);
+    hp.connect(g);
+    g.connect(drumGain);
+    s.start(t, Math.random() * 0.8);
+    s.stop(t + 0.06);
+}
+
+function clap(t) {
+
+    const s = audioCtx.createBufferSource();
+    s.buffer = sharedNoise;
+
+    const bp = audioCtx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 1500;
+    bp.Q.value = 1;
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.6, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+
+    s.connect(bp);
+    bp.connect(g);
+    g.connect(drumGain);
+    s.start(t, Math.random() * 0.8);
+    s.stop(t + 0.16);
+}
+
+function startMusic() {
+
+    if (!audioCtx) return;
+
+    if (!drumGain) {
+        drumGain = audioCtx.createGain();
+        drumGain.gain.value = 0.4;
+        drumGain.connect(master);
+    }
+
+    if (!sharedNoise) sharedNoise = noiseBuffer(1);
+
+    clearTimeout(musicTimer);
+
+    const beat = 0.5; // 120 BPM
+    const t0 = audioCtx.currentTime + 0.1;
+
+    musicGain.gain.cancelScheduledValues(t0);
+    musicGain.gain.setValueAtTime(0.001, t0);
+    musicGain.gain.linearRampToValueAtTime(0.45, t0 + 0.3);
+
+    // Нээлтийн фанфар
+    [72, 76, 79, 84].forEach((m, i) => {
+        lead(midiToFreq(m), t0 + i * 0.12, 0.6);
+    });
+
+    [60, 64, 67, 72].forEach(m => {
+        tone(midiToFreq(m), t0 + 0.5, 0.7, "triangle", 0.35, musicGain);
+    });
+
+    kick(t0 + 0.5);
+    clap(t0 + 0.5);
+
+    const start = t0 + 1.2;
+
+    const chords = [
+        [60, 64, 67],  // C
+        [59, 62, 67],  // G
+        [57, 60, 64],  // Am
+        [60, 65, 69]   // F
+    ];
+
+    const roots = [48, 43, 45, 41];
+
+    const melody = [
+        [[76,.5],[79,.5],[84,1],[79,.5],[76,.5],[79,1]],
+        [[79,.5],[83,.5],[86,1],[83,.5],[79,.5],[83,1]],
+        [[81,.5],[84,.5],[81,1],[76,.5],[79,.5],[81,1]],
+        [[77,.5],[81,.5],[84,1],[81,.5],[77,.5],[79,.5],[76,.5]]
+    ];
+
+    const pattern = [0, 1, 2, 1, 0, 1, 2, 1];
+    const BARS = 16;
+
+    for (let bar = 0; bar < BARS; bar++) {
+
+        const bt = start + bar * 4 * beat;
+        const ci = bar % 4;
+        const ch = chords[ci];
+
+        // Гялалзсан арпеджио
+        pattern.forEach((p, i) => {
+            tone(midiToFreq(ch[p] + 12), bt + i * beat / 2, beat * 0.5, "sine", 0.16, musicGain);
+        });
+
+        // Бас
+        tone(midiToFreq(roots[ci]), bt, beat * 1.8, "triangle", 0.5, drumGain);
+        tone(midiToFreq(roots[ci]), bt + 2 * beat, beat * 1.8, "triangle", 0.5, drumGain);
+
+        // Гол аялгуу
+        if (bar >= 2) {
+            let mt = bt;
+            melody[ci].forEach(([m, b]) => {
+                lead(midiToFreq(m), mt, b * beat * 0.9);
+                mt += b * beat;
+            });
+        }
+
+        // Бөмбөр
+        if (bar >= 1) {
+            for (let b = 0; b < 4; b++) {
+                kick(bt + b * beat);
+                hat(bt + b * beat + beat / 2);
+                if (b === 1 || b === 3) clap(bt + b * beat);
+            }
+        }
+    }
+
+    // Төгсгөлийн аккорд
+    const ft = start + BARS * 4 * beat;
+
+    [60, 64, 67, 72].forEach(m => {
+        tone(midiToFreq(m), ft, 1.6, "triangle", 0.35, musicGain);
+    });
+
+    lead(midiToFreq(84), ft, 1.6);
+    tone(midiToFreq(48), ft, 1.6, "triangle", 0.5, drumGain);
+    kick(ft);
+    clap(ft);
+
+    // Дуусаад бага зэрэг тайван байгаад дахин эхэлнэ
+    musicTimer = setTimeout(startMusic, (ft - t0 + 3) * 1000);
+}
+
+const muteBtn = document.getElementById("mute");
+
+muteBtn.addEventListener("click", () => {
+
+    muted = !muted;
+    muteBtn.innerText = muted ? "🔇" : "🔊";
+
+    if (master) {
+        master.gain.value = muted ? 0 : 0.9;
+    }
+});
+
+// Салют үүсгэх
+function explode(x, y) {
+
+    playBoom(0.8);
+
+    const colors = [
+        "#ffd700",
+        "#ff5533",
+        "#ffffff",
+        "#55ccff",
+        "#ff55cc",
+        "#aaffaa"
+    ];
+
+    for (let i = 0; i < 130; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 100,
+            max: 100,
+            size: 2.5,
+            grav: 0.025,
+            color: colors[
+                Math.floor(Math.random() * colors.length)
+            ]
+        });
+    }
+}
+
+// Пуужингийн ард утаа, оч үлдээх
+function emitTrail() {
+
+    const r = rocket.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.bottom - 4;
+
+    // утаа
+    for (let i = 0; i < 2; i++) {
+        particles.push({
+            x: x + (Math.random() - .5) * 8,
+            y: y + 10,
+            vx: (Math.random() - .5) * 0.8,
+            vy: Math.random() * 1.2 + 0.4,
+            life: 55,
+            max: 55,
+            size: Math.random() * 6 + 5,
+            grav: -0.005,
+            color: "#c9d3e0",
+            alpha: 0.28
+        });
+    }
+
+    // оч
+    for (let i = 0; i < 2; i++) {
+        particles.push({
+            x: x + (Math.random() - .5) * 6,
+            y: y + 14,
+            vx: (Math.random() - .5) * 2,
+            vy: Math.random() * 3 + 1.5,
+            life: 30,
+            max: 30,
+            size: Math.random() * 1.6 + 0.8,
+            grav: 0.05,
+            color: Math.random() > .5 ? "#ffd45c" : "#ff8a2b",
+            alpha: 1
+        });
+    }
+}
+
+// Салютын хөдөлгөөн
+function animate() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (flying) emitTrail();
+
+    particles = particles.filter(p => p.life > 0);
+
+    particles.forEach(p => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += p.grav;
+        p.life--;
+
+        const t = p.life / p.max;
+        ctx.globalAlpha = Math.max(0, t) * (p.alpha || 1);
+        ctx.fillStyle = p.color;
+
+        // утаа ургадаг
+        const radius = p.alpha && p.alpha < 1 ? p.size * (2 - t) : p.size;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+// Шинэ жилийн баяр
+function startLaunch() {
+
+    if (running) return;
+
+    running = true;
+    launch.disabled = true;
+
+    subtitle.innerText = "ШИНЭ ОН ИРЖ БАЙНА...";
+    description.innerText = "ХҮСЭЛ МӨРӨӨДЛӨӨ БОДООРОЙ";
+
+    // Пуужин хөөрөх
+    rocket.classList.add("fly");
+    flying = true;
+
+    initAudio();
+    playWhoosh();
+
+    // Пуужин дэлбэрэх
+    setTimeout(() => {
+
+        flying = false;
+        rocket.classList.add("gone");
+
+        const x = canvas.width / 2;
+        const y = canvas.height * 0.15;
+
+        explode(x, y);
+        explode(x - 65, y + 30);
+        explode(x + 65, y + 30);
+
+    }, 1900);
+
+    // 2026 замхрах
+    setTimeout(() => {
+        year.classList.add("hide");
+    }, 2200);
+
+    // 2027 гарч ирэх
+    setTimeout(() => {
+
+        year.innerText = "2027";
+
+        startMusic();
+
+        year.classList.remove("hide");
+        year.classList.add("new");
+
+        subtitle.innerText = "ШИНЭ ОНЫ МЭНД ХҮРГЭЕ!";
+
+        description.innerText = "ШИНЭ ЖИЛ • ШИНЭ МӨРӨӨДӨЛ";
+
+        explode(
+            canvas.width * 0.2,
+            canvas.height * 0.3
+        );
+
+        explode(
+            canvas.width * 0.8,
+            canvas.height * 0.3
+        );
+
+    }, 3100);
+
+    // Мэндчилгээ гарч ирэх
+    setTimeout(() => {
+
+        greeting.classList.add("show");
+
+        description.style.opacity = "0";
+
+        celebration = true;
+
+    }, 4300);
+
+}
+
+// Үргэлжилсэн салют
+setInterval(() => {
+
+    if (celebration) {
+
+        explode(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height * 0.4
+        );
+
+    }
+
+}, 1200);
+
+launch.addEventListener("click", startLaunch);
+
+</script>
+
+</body>
+</html>
